@@ -1,0 +1,32 @@
+[theme]
+base = "light"
+primaryColor = "#222222"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f2f2"
+textColor = "#111111"
+linkColor = "#111111"
+borderColor = "#bbbbbb"
+# Error messages in black and grey instead of red
+redColor = "#222222"
+redBackgroundColor = "#e6e6e6"
+redTextColor = "#111111"
+# Large text, to be readable on a projector
+baseFontSize = 20
+headingFontSizes = ["2rem", "1.6rem", "1.3rem"]
+
+[client]
+# No developer menu, and no stack trace on the page (it is printed in the terminal)
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[server]
+# Only this computer can open the demo, so Windows asks no firewall question
+address = "localhost"
+# In MB, for a long lecture video
+maxUploadSize = 1000
+# Streamlit does not scan torch and transformers. Restart the app after editing src/
+fileWatcherType = "none"
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false

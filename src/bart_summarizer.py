@@ -70,13 +70,26 @@ def load_bart():
     import torch  # slow to import, and useless when the summary is in the cache
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-    if not torch.cuda.is_available():
-        print("NOTICE: no GPU found, BART runs on the CPU, this will be slower.")
-        return tokenizer, AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME, dtype=torch.float32)
-
     # Half precision (16-bit numbers) takes half the memory and is faster on a GPU
-    model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME, dtype=torch.float16)
+    has_gpu = torch.cuda.is_available()
+    precision = torch.float16 if has_gpu else torch.float32
+
+    def load(only_from_disk):
+        options = {"local_files_only": only_from_disk}
+        return (
+            AutoTokenizer.from_pretrained(MODEL_NAME, **options),
+            AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME, dtype=precision, **options),
+        )
+
+    # From the disk first: without internet, Hugging Face retries for more than a minute
+    try:
+        tokenizer, model = load(only_from_disk=True)
+    except OSError:
+        tokenizer, model = load(only_from_disk=False)
+
+    if not has_gpu:
+        print("NOTICE: no GPU found, BART runs on the CPU, this will be slower.")
+        return tokenizer, model
     try:
         model.to("cuda")
     except RuntimeError as error:
