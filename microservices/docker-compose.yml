@@ -1,0 +1,52 @@
+# Starts everything with one command, from this folder: docker compose up --build
+#
+# Inside the network that Compose creates, each service is reached by its name:
+# http://nlp:8000. The ports 8001 to 8004 open them on this computer too, to try
+# them alone at http://localhost:8001/docs. 127.0.0.1 means: only this computer, not the
+# other people on the same Wi-Fi.
+
+services:
+  transcription:
+    build:
+      context: ..
+      dockerfile: microservices/transcription/Dockerfile
+    ports: ["127.0.0.1:8001:8000"]
+    volumes:  # folders that survive when the container is removed
+      - ../cache/transcripts:/app/cache/transcripts
+      - whisper-model:/root/.cache/huggingface
+
+  nlp:
+    build:
+      context: ..
+      dockerfile: microservices/nlp/Dockerfile
+    ports: ["127.0.0.1:8002:8000"]
+
+  summarization:
+    build:
+      context: ..
+      dockerfile: microservices/summarization/Dockerfile
+    ports: ["127.0.0.1:8003:8000"]
+    volumes:
+      - ../cache/bart:/app/cache/bart
+      - bart-model:/root/.cache/huggingface
+
+  export:
+    build:
+      context: ..
+      dockerfile: microservices/export/Dockerfile
+    ports: ["127.0.0.1:8004:8000"]
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: microservices/frontend/Dockerfile
+    ports: ["127.0.0.1:8502:8502"]
+    environment:
+      TRANSCRIPTION_URL: http://transcription:8000
+      NLP_URL: http://nlp:8000
+      SUMMARIZATION_URL: http://summarization:8000
+      EXPORT_URL: http://export:8000
+
+volumes:
+  whisper-model:
+  bart-model:

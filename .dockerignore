@@ -1,0 +1,6 @@
+# Docker first copies the project to its builder. Send only what the images use.
+*
+!src
+!microservices
+!.streamlit
+**/__pycache__
