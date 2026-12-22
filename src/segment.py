@@ -24,6 +24,8 @@ from nltk.corpus import stopwords
 from nltk.tokenize import TextTilingTokenizer
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from transcribe import format_time
+
 # The NLTK defaults (w=20, k=10) cut a 13-minute lecture into 16 chapters. Larger blocks
 # give about 2 minutes per chapter (measurements in docs/report_notes.md).
 PSEUDO_SENTENCE_WORDS = 75  # w
@@ -174,11 +176,6 @@ def make_chapters(sentences, processed, sentences_per_paragraph=5):
 
 
 # ---------- 4. Experiment for the report: 1 vs 5 sentences per paragraph ----------
-
-def format_time(seconds):
-    minutes, seconds = divmod(int(seconds), 60)
-    return f"{minutes:02d}:{seconds:02d}"
-
 
 def compare_paragraph_sizes(sentences, processed):
     """Run TextTiling with 1 and 5 sentences per paragraph, print and return the numbers."""

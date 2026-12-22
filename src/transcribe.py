@@ -173,8 +173,11 @@ def get_transcript(source, model_size="small"):
 
 
 def format_time(seconds):
-    """75.4 -> '01:15'"""
+    """75.4 -> '01:15' and 3675 -> '1:01:15'"""
     minutes, seconds = divmod(int(seconds), 60)
+    hours, minutes = divmod(minutes, 60)
+    if hours:
+        return f"{hours}:{minutes:02d}:{seconds:02d}"
     return f"{minutes:02d}:{seconds:02d}"
 
 

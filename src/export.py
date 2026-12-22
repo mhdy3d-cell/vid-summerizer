@@ -17,6 +17,8 @@ import markdown
 from fpdf import FPDF
 from fpdf.fonts import FontFace, TextStyle
 
+from transcribe import format_time
+
 # fpdf2 shrinks the fonts with fontTools, which prints a harmless warning about the symbol font
 logging.getLogger("fontTools.subset").setLevel(logging.ERROR)
 
@@ -41,15 +43,6 @@ HEADING_SPACE = 40  # mm: a heading, its start time and the first lines of its s
 
 
 # ---------- 1. Markdown ----------
-
-def format_time(seconds):
-    """75.4 -> '01:15' and 3675 -> '1:01:15'"""
-    minutes, seconds = divmod(int(seconds), 60)
-    hours, minutes = divmod(minutes, 60)
-    if hours:
-        return f"{hours}:{minutes:02d}:{seconds:02d}"
-    return f"{minutes:02d}:{seconds:02d}"
-
 
 def escape_markdown(text):
     """Make sure the text is displayed as it is: "C# [part_1]" -> "C\\# \\[part\\_1\\]"."""
