@@ -1,7 +1,7 @@
 """Compare the services with the original program: same result? how much slower?
 
 The services must be running (run_local.py or Docker Compose).
-Run from the project folder: python microservices/compare.py [YouTube link]
+Run from the "project" folder: python microservices/compare.py [YouTube link]
 """
 
 import sys

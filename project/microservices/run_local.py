@@ -1,6 +1,6 @@
 """Start the four services and the page without Docker, to develop and test.
 
-Run from the project folder: python microservices/run_local.py     (Ctrl+C stops everything)
+Run from the "project" folder: python microservices/run_local.py     (Ctrl+C stops everything)
 """
 
 import os

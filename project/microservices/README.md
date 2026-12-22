@@ -42,7 +42,7 @@ Once only, on Windows:
 1. Open PowerShell **as administrator**, run `wsl --install --no-distribution`, then restart.
 2. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it.
 
-Then, from the project folder:
+Then, from the `project` folder:
 
 ```powershell
 docker compose -f microservices/docker-compose.yml up --build
@@ -53,7 +53,7 @@ libraries. The next ones reuse what is already built. Ctrl+C stops everything.
 
 ## Run without Docker
 
-With the environment of the main project, plus FastAPI:
+From the `project` folder, with its environment plus FastAPI:
 
 ```powershell
 .venv\Scripts\python -m pip install fastapi==0.168.4

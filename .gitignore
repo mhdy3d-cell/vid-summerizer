@@ -9,5 +9,5 @@ cache/
 
 # course material and the reference paper: not ours to redistribute
 *.pdf
-!outputs/*.pdf
+!project/outputs/*.pdf
 Resources.txt

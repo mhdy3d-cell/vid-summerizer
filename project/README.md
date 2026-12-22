@@ -29,6 +29,8 @@ The transcript is preprocessed at two levels:
 
 ## Installation
 
+All commands are run from this folder, `project`.
+
 Python 3.13 on Windows. An NVIDIA GPU is used if there is one, otherwise the CPU. ffmpeg is not
 needed. Node.js is needed to download videos from YouTube.
 
