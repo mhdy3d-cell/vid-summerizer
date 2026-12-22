@@ -118,11 +118,11 @@ def too_similar(word, other):
 
 
 def most_common_forms(processed):
-    """Map each lemma to the form said most often: "datum" -> "data"."""
+    """Map each lemma to the form said most often: "datum" -> "data", "dns" -> "DNS"."""
     forms = {}
     for sentence in processed:
         for token in sentence["tokens"]:
-            forms.setdefault(token["lemma"].lower(), Counter())[token["text"].lower()] += 1
+            forms.setdefault(token["lemma"].lower(), Counter())[token["text"]] += 1
     return {lemma: counter.most_common(1)[0][0] for lemma, counter in forms.items()}
 
 
@@ -153,7 +153,7 @@ def make_titles(groups, processed):
         for word in ranked:
             if len(chosen) < TITLE_WORDS and not any(too_similar(word, c) for c in chosen):
                 chosen.append(word)
-        title = ", ".join(spoken_form[word].capitalize() for word in chosen)
+        title = ", ".join(spoken_form[word][0].upper() + spoken_form[word][1:] for word in chosen)
         titles.append(title or f"Chapter {number}")
     return titles
 
