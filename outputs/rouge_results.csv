@@ -1,0 +1,6 @@
+Method,ROUGE-1,ROUGE-2,ROUGE-L,Words
+TextRank,39.6,28.5,34.5,71
+BART,39.3,27.2,32.4,56
+Hybrid,39.1,26.1,32.3,44
+First 3 sentences,37.8,26.7,32.7,44
+Random 3 sentences,33.9,20.4,28.0,43
