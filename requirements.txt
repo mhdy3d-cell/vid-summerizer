@@ -1,0 +1,25 @@
+# Python 3.13
+# GPU build of PyTorch (falls back to CPU by itself if there is no NVIDIA card)
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+
+# speech to text
+yt-dlp[default]==2026.12.12
+faster-whisper==1.2.1
+
+# classic NLP
+spacy==3.8.21
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+nltk==3.10.4
+networkx==3.7
+scipy==1.18.1
+scikit-learn==1.10.0
+
+# abstractive summarization
+transformers==5.27.1
+
+# evaluation, export, demo
+rouge-score==0.1.2
+markdown==3.11.4
+fpdf2==2.9.0
+streamlit==1.69.0

@@ -1,0 +1,13 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+
+# large or regenerated files (videos, dataset, transcripts, model outputs)
+data/
+cache/
+
+# course material and the reference paper: not ours to redistribute
+*.pdf
+!outputs/*.pdf
+Resources.txt
