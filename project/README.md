@@ -69,8 +69,7 @@ ROUGE F1 on 191 segments from 20 lectures of the VT-SSum dataset:
 
 The three methods are too close to be ranked. All of them do better than random sentences, but
 not clearly better than the first 3 sentences. BART sometimes invents names, which ROUGE does
-not detect. Details: [rouge_results.md](outputs/rouge_results.md) and
-[report_notes.md](docs/report_notes.md).
+not detect. Details: [rouge_results.md](outputs/rouge_results.md).
 
 ## Limits
 

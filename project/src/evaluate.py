@@ -12,7 +12,7 @@ first 3 sentences and 3 random sentences. A useful method should beat them.
 
 Dataset: VT-SSum (https://github.com/Dod-o/VT-SSum), licence CC BY-NC-ND 4.0. The files
 stay in data/vtssum/, which is not committed, and no transcript text goes in the results.
-The protocol was fixed before seeing any score: docs/interfaces.md, "Checkpoint 3".
+The protocol was fixed before seeing any score.
 
 Run: python src/evaluate.py
 """

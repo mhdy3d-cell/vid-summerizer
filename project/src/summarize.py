@@ -18,7 +18,7 @@ METHODS = ("textrank", "bart", "hybrid")
 
 
 def summarize_lecture(source):
-    """Run every step and return the lecture described in docs/interfaces.md."""
+    """Run every step and return the summarized lecture."""
     transcript = get_transcript(source)
     sentences = split_sentences(transcript["segments"])  # light track: readable text
     processed = heavy_preprocess(sentences)              # heavy track: only for scoring

@@ -27,7 +27,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from transcribe import format_time
 
 # The NLTK defaults (w=20, k=10) cut a 13-minute lecture into 16 chapters. Larger blocks
-# give about 2 minutes per chapter (measurements in docs/report_notes.md).
+# give about 2 minutes per chapter.
 PSEUDO_SENTENCE_WORDS = 75  # w
 BLOCK_SIZE = 5  # k
 MIN_BREAK_POSITION = 100  # NLTK ignores a blank line closer than 100 characters to the last one

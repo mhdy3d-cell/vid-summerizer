@@ -135,7 +135,7 @@ def save_json(data, path):
 
 
 def get_transcript(source, model_size="small"):
-    """Return the transcript of a YouTube link or a local file (see docs/interfaces.md)."""
+    """Return the transcript of a YouTube link or a local file."""
     source = str(source).strip()
     video_id = get_youtube_id(source)
 
