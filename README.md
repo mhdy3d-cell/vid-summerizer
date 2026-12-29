@@ -1,6 +1,6 @@
 # Lecture video summarizer
 
-Final project for the NLP course (TALN), École Nationale Polytechnique, Algiers.
+Final project for the NLP course
 
 Give it a lecture video. It writes the transcript, splits it into chapters, and summarizes
 each chapter with three methods that can be compared: **TextRank** (extractive), **BART**
